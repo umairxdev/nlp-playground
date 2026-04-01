@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NLP Playground</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h1>NLP Playground</h1>
+            <p class="subtitle">Interactive NLP Demo</p>
+        </div>
+        <nav class="sidebar-nav">
+            <button class="nav-btn active" data-tab="correct">Spell Correct</button>
+            <button class="nav-btn" data-tab="complete">Complete Sentence</button>
+            <button class="nav-btn" data-tab="ngrams">N-gram Analysis</button>
+            <button class="nav-btn" data-tab="upload">Upload Corpus</button>
+        </nav>
+        <div class="sidebar-footer">
+            <h3>Corpus Info</h3>
+            <div id="corpus-info">
+                <p>Words: <span id="info-words">--</span></p>
+                <p>Vocab: <span id="info-vocab">--</span></p>
+                <p>Bigrams: <span id="info-bigrams">--</span></p>
+            </div>
+        </div>
+    </aside>
+
+    <main class="content">
+        <!-- Spell Correct Tab -->
+        <section class="tab-panel active" id="tab-correct">
+            <h2>Spelling Correction</h2>
+            <p class="description">Enter a sentence and the model will correct misspelled words using edit-distance candidates and corpus frequency.</p>
+            <div class="input-group">
+                <textarea id="correct-input" placeholder="Type a sentence with spelling errors..." rows="3">tha quik brwn fox jumps ovr the lazi dog</textarea>
+                <button class="btn-primary" id="correct-btn">Correct</button>
+            </div>
+            <div id="correct-result" class="result-area hidden">
+                <h3>Result</h3>
+                <div id="correct-original" class="result-block"></div>
+                <div id="correct-output" class="result-block"></div>
+                <div id="correct-changes" class="changes-list"></div>
+            </div>
+            <div id="correct-spinner" class="spinner hidden"></div>
+            <div id="correct-error" class="error-msg hidden"></div>
+        </section>
+
+        <!-- Complete Sentence Tab -->
+        <section class="tab-panel" id="tab-complete">
+            <h2>Sentence Completion</h2>
+            <p class="description">Enter the start of a sentence and the bigram model will predict the next words.</p>
+            <div class="input-group">
+                <textarea id="complete-input" placeholder="Start typing a sentence..." rows="3">the students learn</textarea>
+                <div class="input-row">
+                    <label for="max-words">Max words to add:</label>
+                    <input type="number" id="max-words" value="5" min="1" max="20">
+                </div>
+                <button class="btn-primary" id="complete-btn">Complete</button>
+            </div>
+            <div id="complete-result" class="result-area hidden">
+                <h3>Completed Sentence</h3>
+                <div id="complete-corrected" class="result-block"></div>
+                <div id="complete-output" class="result-block highlight"></div>
+                <h3>Top Next-Word Predictions</h3>
+                <div id="complete-chart" class="bar-chart"></div>
+            </div>
+            <div id="complete-spinner" class="spinner hidden"></div>
+            <div id="complete-error" class="error-msg hidden"></div>
+        </section>
+
+        <!-- N-gram Analysis Tab -->
+        <section class="tab-panel" id="tab-ngrams">
+            <h2>N-gram Analysis</h2>
+            <p class="description">Analyze bigram probabilities using different smoothing methods and compare perplexity scores.</p>
+            <div class="input-group">
+                <textarea id="ngrams-input" placeholder="Enter a sentence to analyze..." rows="3">natural language processing is a fascinating field</textarea>
+                <button class="btn-primary" id="ngrams-btn">Analyze</button>
+            </div>
+            <div id="ngrams-result" class="result-area hidden">
+                <h3>Bigram Probabilities</h3>
+                <div class="table-wrapper">
+                    <table id="ngrams-table">
+                        <thead>
+                            <tr>
+                                <th>Bigram</th>
+                                <th>Count</th>
+                                <th>MLE</th>
+                                <th>Laplace</th>
+                                <th>Add-k</th>
+                                <th>Backoff</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <h3>Perplexity Scores</h3>
+                <div id="perplexity-cards" class="stat-cards"></div>
+            </div>
+            <div id="ngrams-spinner" class="spinner hidden"></div>
+            <div id="ngrams-error" class="error-msg hidden"></div>
+        </section>
+
+        <!-- Upload Corpus Tab -->
+        <section class="tab-panel" id="tab-upload">
+            <h2>Upload Custom Corpus</h2>
+            <p class="description">Upload a .txt file to replace the default corpus. The models will be retrained on the new text.</p>
+            <div class="input-group">
+                <div class="file-upload">
+                    <input type="file" id="corpus-file" accept=".txt">
+                    <label for="corpus-file" class="file-label">Choose a .txt file</label>
+                    <span id="file-name" class="file-name">No file selected</span>
+                </div>
+                <button class="btn-primary" id="upload-btn">Upload &amp; Retrain</button>
+            </div>
+            <div id="upload-result" class="result-area hidden">
+                <h3>Upload Result</h3>
+                <div id="upload-message" class="result-block success"></div>
+                <div id="upload-stats" class="stat-cards"></div>
+            </div>
+            <div id="upload-spinner" class="spinner hidden"></div>
+            <div id="upload-error" class="error-msg hidden"></div>
+        </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
